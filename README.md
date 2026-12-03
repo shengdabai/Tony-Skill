@@ -2,6 +2,18 @@
 
 蒸馏一个人的认知操作系统的 Agent Skill — 对外汉语教学法 × AI「第零阶级」方法论 × 跨时空连接思维。Distill a person's cognitive OS. Inspired by nuwa-skill.
 
+[Read in English](#english) · [技能入口](SKILL.md) · [项目许可](LICENSE)
+
+## 不安装先试读 · Try it without installing
+
+- 教中文或自学中文，选 [备课示例](examples/teaching-example.md) 或 [「把」字句自学示例](examples/learner-self-study-example.md)。
+- 设计 AI 工作流，读 [简报系统复盘](examples/ai-leverage-example.md)。做写作或决策，读 [写日记的例子](examples/thinking-example.md)。
+- 这些是已写好的 Markdown 示例，不调用模型，也不代表你安装后的模型输出。希望在本机调用时，请看下方 Claude Code 安装说明。
+
+Start with a linked example to see the method without installing anything or
+calling a model. [SKILL.md](SKILL.md) is the package entry point. It routes each
+task to the necessary reference instead of loading every file.
+
 ## Business Context
 
 - **Category:** AI workflow infrastructure
@@ -24,7 +36,7 @@ This repository is part of a broader AI local-workbench operating model: reusabl
 - **Primary language:** Not classified by GitHub
 - **Default branch:** `master`
 - **Visibility:** `PUBLIC`
-- **License:** Other
+- **License:** [MIT](LICENSE). See [Credits](#-致谢--credits) for attribution.
 
 ## Repository Map
 
@@ -42,7 +54,9 @@ This repository is part of a broader AI local-workbench operating model: reusabl
 
 ## Quick Start
 
-This repository has no runtime dependencies. From the repository root, run:
+Reading the package needs no dependencies. To check the package locally, use
+Python 3.13 (the CI version) from the repository root. No pip install, network
+access, or model account is needed:
 
 ```bash
 python3 -m unittest discover -s tests -p 'test_*.py'
@@ -53,8 +67,9 @@ The second command is the fastest local publish check. It validates the `SKILL.m
 frontmatter contract, routes from `SKILL.md` to `references/` and `examples/`, and
 high-confidence secret hygiene without printing suspected secret values.
 
-The repository-hygiene workflow runs both commands on pull requests and pushes to
-`master`; run them locally as the fastest pre-push check.
+[Repository Hygiene](.github/workflows/repository-hygiene.yml) runs both
+commands on pull requests and pushes to `master`. Passing these checks does not
+verify skill discovery, model behavior, or provider access.
 
 ## Operating Notes
 
@@ -126,7 +141,8 @@ Maintained by [Tony Sheng](https://github.com/shengdabai). This README is writte
 
 ### 安装与使用
 
-`tony-skill` 遵循开放的 **Agent Skills 协议**，`SKILL.md` + `references/` 即可被任意兼容运行时加载。
+这是一个 Markdown 技能包。安装时保留 [SKILL.md](SKILL.md)、
+[references/](references/) 和 [examples/](examples/) 在同一个技能目录下。
 
 **Claude Code**
 
@@ -135,12 +151,17 @@ Maintained by [Tony Sheng](https://github.com/shengdabai). This README is writte
 git clone https://github.com/shengdabai/tony-skill ~/.claude/skills/tony-skill
 ```
 
-随后在对话里自然触发即可，例如：
-- "用思维桥梁教学法教我『把』字句" → 自动加载教学模块
-- "帮我设计一个能自进化的资讯简报系统" → 自动加载 AI 方法论
-- "用 Tony 的方式想想：我该不该用 AI 写日记" → 自动加载心智模型 + voice
+在支持本地技能的 Claude Code 终端会话里，用 `/tony-skill` 加任务可显式调用。
+也可以用下面的自然语言请求，是否自动触发由客户端判断。
+这条安装命令修改个人技能目录，不是验证命令。详见 [Claude Code 技能文档](https://code.claude.com/docs/en/skills)。
 
-**Cursor / Codex / 其他**：把本仓库作为 skill 目录引入，或把 `SKILL.md` 内容作为 system prompt 注入；`references/` 按需加载。
+示例：
+- "用思维桥梁教学法教我『把』字句" → 教学模块示例
+- "帮我设计一个能自进化的资讯简报系统" → AI 方法论示例
+- "用 Tony 的方式想想：我该不该用 AI 写日记" → 心智模型与表达示例
+
+**其他客户端**：按客户端自己的技能安装说明操作。这里只给出 Claude Code 路径，
+没有验证 Cursor、Codex 或云端会话能自动发现和调用本技能。
 
 ### 仓库结构
 
@@ -186,9 +207,9 @@ tony-skill/
 
 ### What it is
 
-`tony-skill` distills the **cognitive operating system** of **Tony** — a career teacher of Chinese as a foreign language (CELTA + TESOL certified, thousands of students taught, per the author) who is also a heavy AI power-user — into one executable Agent Skill.
+`tony-skill` distills the **cognitive operating system** of **Tony** — a career teacher of Chinese as a foreign language (CELTA + TESOL certified, thousands of students taught, per the author) who is also a heavy AI power-user — into a Markdown Agent Skill package.
 
-It captures not *what he said*, but *how he thinks, teaches, and uses AI*: transferable mental models, a reusable teaching method, and a copy-able methodology. Install it and your AI will dissect problems, design Chinese-learning, build self-evolving systems, and write in Tony's voice.
+It captures not *what he said*, but *how he thinks, teaches, and uses AI*: transferable mental models, a reusable teaching method, and a copy-able methodology. The package provides instructions and examples for those tasks. It does not run an automation or guarantee a model's response.
 
 > **This is not role-play.** Don't imitate a persona — install a way of thinking. The test is always: does the answer make the other person **see deeper, do more, grow** — not "does it sound like Tony."
 
@@ -214,7 +235,8 @@ Plus a global **agentic research protocol**: any present-day fact must be *verif
 
 ### Install & use
 
-`tony-skill` follows the open **Agent Skills** protocol — `SKILL.md` + `references/` load into any compatible runtime.
+Keep [SKILL.md](SKILL.md), [references/](references/), and [examples/](examples/)
+together in the skill directory.
 
 **Claude Code**
 
@@ -222,12 +244,17 @@ Plus a global **agentic research protocol**: any present-day fact must be *verif
 git clone https://github.com/shengdabai/tony-skill ~/.claude/skills/tony-skill
 ```
 
-Then trigger naturally in chat, e.g.:
-- "Teach me the 把 construction with the thinking-bridge method" → loads the teaching module
-- "Design a self-evolving news-brief system for me" → loads the AI methodology
-- "Think about this the way Tony would: should I use AI to write my journal?" → loads the mental models + voice
+In a Claude Code terminal session with local skills enabled, invoke
+`/tony-skill` with your task. The clone above writes to your personal skills
+directory. Natural-language prompts may also be recognized, depending on the
+client. See [Claude Code skills](https://code.claude.com/docs/en/skills) for
+supported locations. Example prompts:
+- "Teach me the 把 construction with the thinking-bridge method" → teaching module example
+- "Design a self-evolving news-brief system for me" → AI methodology example
+- "Think about this the way Tony would: should I use AI to write my journal?" → mental models and voice example
 
-**Cursor / Codex / others**: add this repo as a skill directory, or inject `SKILL.md` as a system prompt and load `references/` on demand.
+**Other clients**: follow the host's own skill setup. Discovery and behavior
+were not verified in Cursor, Codex, or cloud sessions.
 
 ### How it was built
 
